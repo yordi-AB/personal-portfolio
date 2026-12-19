@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yordanos Shewangzaw | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Yordanos Shewangzaw, third-year Information Systems student at Wollo University, KIoT.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home">Yordanos S.</a>
+    <button id="menu-btn" class="icon-btn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <nav id="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="theme-btn" class="icon-btn" aria-label="Switch dark or light theme">Dark</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div>
+        <p id="greeting" class="muted"></p>
+        <h1>I'm Yordanos Shewangzaw. I turn problems into working systems.</h1>
+        <p>Third-year Information Systems student at Wollo University, Kombolcha Institute of Technology (KIoT).</p>
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+      <img src="images/profile.jpg" onerror="this.onerror=null;this.src='images/profile.svg'" alt="Portrait of Yordanos Shewangzaw" width="220" height="220">
+    </section>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p>My name is Yordanos Shewangzaw, and I am a third-year Information Systems student at Wollo University, Kombolcha Institute of Technology (KIoT). I am passionate about technology, computers, and information systems. I enjoy learning new skills, solving problems, and exploring how technology can make everyday life easier. My goal is to improve my knowledge and skills and become a successful Information Systems professional.</p>
+      <p><strong>Interests:</strong> solving problems and learning new things.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <h3>Technical</h3>
+      <ul class="bars">
+        <li><span>HTML5</span><div class="bar"><i data-level="80"></i></div></li>
+        <li><span>CSS3</span><div class="bar"><i data-level="70"></i></div></li>
+        <li><span>JavaScript</span><div class="bar"><i data-level="55"></i></div></li>
+        <li><span>Java</span><div class="bar"><i data-level="60"></i></div></li>
+        <li><span>C++</span><div class="bar"><i data-level="60"></i></div></li>
+      </ul>
+      <h3>Soft skills</h3>
+      <p>Problem solving, quick learning, teamwork, communication.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="web">Web</button>
+        <button class="chip" data-filter="programming">Programming</button>
+      </div>
+      <div class="grid">
+        <article class="card" data-cat="web">
+          <h3>Personal Portfolio Website</h3>
+          <p>My responsive portfolio built with HTML, CSS and JavaScript.</p>
+          <button class="link-btn" data-title="Personal Portfolio Website" data-detail="A responsive personal website with dark/light theme, project filter, modal, animated skill bars and a validated contact form. Built for Internet Programming I.">View details</button>
+        </article>
+        <article class="card" data-cat="web">
+          <h3>Your Java or C++ Project</h3>
+          <p>TODO: replace with a real project, such as a course program.</p>
+          <button class="link-btn" data-title="Your Java or C++ Project" data-detail="TODO: describe the problem, your solution, tools used and what you learned.">View details</button>
+        </article>
+        <article class="card" data-cat="programming">
+          <h3>Your Third Project</h3>
+          <p>TODO: replace with a real project, such as a database or group project.</p>
+          <button class="link-btn" data-title="Your Third Project" data-detail="TODO: add details.">View details</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="timeline">
+        <li><strong>BSc in Information Systems</strong>, Wollo University, Kombolcha Institute of Technology<br><span class="muted">Information Systems, 3rd year (add start year and any results)</span></li>
+        <li><strong>High School</strong>, TODO: school name<br><span class="muted">Add years and result</span></li>
+      </ul>
+    </section>
+
+    <section id="achievements">
+      <h2>Achievements</h2>
+      <ul>
+        <li>TODO: add a certificate, award, or club activity.</li>
+        <li>TODO: add another one.</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:TODO@example.com">TODO@example.com</a> | Kombolcha, Ethiopia | GitHub: <a href="https://github.com/yordi-AB" target="_blank" rel="noopener">yordi-AB</a></p>
+      <form id="contact-form" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required minlength="2" autocomplete="name">
+        <small class="error" id="name-err"></small>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+        <small class="error" id="email-err"></small>
+
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" pattern="[0-9+ ]{7,15}">
+        <small class="error" id="phone-err"></small>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+        <small class="error" id="message-err"></small>
+
+        <button class="btn" type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <h3 id="modal-title"></h3>
+    <p id="modal-text"></p>
+    <button class="btn" id="modal-close">Close</button>
+  </dialog>
+
+  <footer><p>&copy; 2026 Yordanos Shewangzaw. Built with HTML, CSS and JavaScript.</p></footer>
+</body>
+</html>
