@@ -27,4 +27,4 @@ images/
 ```
 
 ## Author
-Yordanos Shewangzaw, ID: TODO. GitHub: add link here.
+Yordanos Shewangzaw
