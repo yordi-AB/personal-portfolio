@@ -16,15 +16,21 @@ themeButton.addEventListener('click', () => setTheme(document.documentElement.da
 // Mobile navigation.
 const nav = $('#nav');
 const menuButton = $('#menu-btn');
-menuButton.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
+function setMenu(isOpen) {
+  nav.classList.toggle('open', isOpen);
+  menuButton.textContent = isOpen ? '✕' : '☰';
   menuButton.setAttribute('aria-expanded', String(isOpen));
   menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+}
+menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+// Close the menu after choosing a link, tapping outside it, or pressing Escape.
+$$('#nav a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', event => {
+  if (!nav.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
 });
-$$('#nav a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
-}));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') setMenu(false);
+});
 
 // Animate skill progress bars when they enter the viewport.
 if ('IntersectionObserver' in window) {
